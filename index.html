@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="description" content="Argent VPS — информационная страница о виртуальных серверах и веб-инфраструктуре.">
+  <meta name="description" content="Argent VPS — виртуальные серверы и инфраструктура для цифровых проектов.">
   <meta name="theme-color" content="#ffffff">
   <title>Argent VPS — Серверная инфраструктура</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgdmlld0JveD0iMCAwIDY0IDY0IiBmaWxsPSJub25lIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkFyZ2VudCI+CiAgPHBhdGggZD0iTTMyIDYgNTkgNTZINDUuNUwzMiAyOS41IDE4LjUgNTZINUwzMiA2WiIgZmlsbD0iIzFCMjQzMiIvPgogIDxwYXRoIGQ9Ik0zMiAzNi41IDQxLjUgNTRIMjIuNUwzMiAzNi41WiIgZmlsbD0iIzMxNUJGNCIvPgo8L3N2Zz4K">
@@ -84,6 +84,22 @@
     @media(max-width:900px){.hero{gap:20px;padding:62px 0 55px}.header-inner{gap:20px}nav{gap:18px}.explainer,.faq{gap:35px}.section{padding-bottom:70px}}
     @media(max-width:700px){.wrap{width:calc(100% - 38px)}.header-inner{height:68px}.header-inner nav{display:none}.brand{font-size:20px;gap:8px}.brand svg{width:32px;height:32px}.status-link{font-size:12px}.hero{grid-template-columns:1fr;padding:44px 0 30px;gap:20px}.hero h1{font-size:clamp(42px,8.7vw,62px)}.intro{margin-top:20px;font-size:16px}.hero-actions{margin-top:24px}.art{max-width:480px;margin:auto}.art img{aspect-ratio:4/3}.status{grid-template-columns:1fr;gap:9px;padding:20px;margin-bottom:62px}.section-head,.faq,.explainer{grid-template-columns:1fr;gap:19px}.section-head{margin-bottom:24px}.applications{grid-template-columns:1fr}.application,.application:first-child,.application:last-child{padding:22px 0}.application+.application{border-left:0;border-top:1px solid var(--line)}.symbol{margin-bottom:11px}.section{padding-bottom:58px}.explainer{padding:26px 23px}.explainer h2{font-size:32px}.footer-inner{align-items:flex-start;flex-direction:column;gap:10px}}
     @media(max-width:360px){.wrap{width:calc(100% - 30px)}.hero h1{font-size:39px}.status-link{font-size:11px}}
+    .account-actions{display:flex;align-items:center;gap:17px;font-size:14px;font-weight:650;white-space:nowrap;flex-shrink:0}
+    .login-link{color:var(--text);padding:10px 0}
+    .login-link:hover{color:var(--blue)}
+    .register-link{background:var(--blue);color:#fff;padding:11px 17px;border-radius:7px;transition:background .15s}
+    .register-link:hover{background:#2349d5}
+    .account-view{display:none;min-height:calc(100vh - 185px);align-items:center;justify-content:center;text-align:center;padding:64px 0}
+    .account-view:target{display:flex}
+    .account-view:target ~ .home{display:none}
+    .account-content{width:min(100%,520px);margin:auto}
+    .maintenance-icon{display:inline-grid;place-items:center;width:60px;height:60px;border-radius:16px;background:var(--wash);color:var(--blue);font-size:40px;font-weight:650;line-height:1;margin-bottom:24px}
+    .account-content h1{font-size:clamp(34px,5vw,47px);letter-spacing:-.045em;line-height:1.12}
+    .account-content p{margin:18px auto 28px;color:var(--muted);max-width:420px;font-size:17px}
+    .account-content .button{min-width:146px}
+    @media(max-width:850px){.header-inner{gap:16px}nav{gap:15px}.account-actions{gap:12px}.register-link{padding:10px 13px}}
+    @media(max-width:700px){.account-view{min-height:calc(100vh - 185px)}.account-actions{font-size:13px;gap:12px}.register-link{padding:9px 12px}.hero h1{overflow-wrap:anywhere}}
+    @media(max-width:360px){.header-inner{gap:10px}.header-inner .brand{font-size:17px;gap:5px}.header-inner .brand svg{width:26px;height:26px}.header-inner .brand small{font-size:12px}.account-actions{gap:9px;font-size:12px}.register-link{padding:9px}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
   </style>
 </head>
@@ -99,10 +115,26 @@
         <a href="#about">О VPS</a>
         <a href="#faq">Вопросы</a>
       </nav>
-      <a class="status-link" href="#status">Технические работы</a>
+      <div class="account-actions"><a class="login-link" href="#login">Войти</a><a class="register-link" href="#register">Регистрация</a></div>
     </div>
   </header>
-  <main class="wrap">
+  <main class="wrap account-view" id="login" aria-labelledby="login-title">
+    <div class="account-content">
+      <span class="maintenance-icon" aria-hidden="true">⌁</span>
+      <h1 id="login-title">Технические работы</h1>
+      <p>Вход в личный кабинет временно недоступен. Пожалуйста, попробуйте немного позже.</p>
+      <a class="button" href="#">На главную</a>
+    </div>
+  </main>
+  <main class="wrap account-view" id="register" aria-labelledby="register-title">
+    <div class="account-content">
+      <span class="maintenance-icon" aria-hidden="true">⌁</span>
+      <h1 id="register-title">Технические работы</h1>
+      <p>Регистрация новых аккаунтов временно недоступна. Пожалуйста, попробуйте немного позже.</p>
+      <a class="button" href="#">На главную</a>
+    </div>
+  </main>
+  <main class="wrap home">
     <section class="hero" aria-labelledby="main-heading">
       <div class="hero-copy">
         <h1 id="main-heading">Ваши проекты.<br><em>Ваша инфраструктура.</em></h1>
@@ -116,7 +148,7 @@
     </section>
     <aside class="status" id="status" aria-label="Статус сайта">
       <div class="status-title"><span class="status-dot" aria-hidden="true"></span>Проводим технические работы</div>
-      <p>Основной сайт временно недоступен. Личный кабинет и онлайн-операции не выполняются на этой странице. Пожалуйста, зайдите позже.</p>
+      <p>Временно недоступны вход в личный кабинет и регистрация. Приносим извинения за неудобства.</p>
     </aside>
     <section class="section" id="applications">
       <div class="section-head">
@@ -145,9 +177,12 @@
     <section class="section faq" id="faq">
       <div><h2>Частые вопросы</h2></div>
       <div>
-        <details><summary>Чем VPS отличается от обычного хостинга?</summary><p>На VPS пользователь управляет собственным программным окружением. На виртуальном хостинге большинство системных настроек определяет провайдер.</p></details>
-        <details><summary>Что учитывать при выборе конфигурации?</summary><p>Тип приложения, ожидаемую нагрузку, потребление памяти, размер данных и требования к резервному копированию.</p></details>
-        <details><summary>Можно ли зайти в личный кабинет сейчас?</summary><p>Пока идут технические работы, эта страница служит информационной заглушкой. Личный кабинет и онлайн-операции недоступны на ней.</p></details>
+        <details><summary>Что такое VPS и для чего он нужен?</summary><p>Это виртуальный сервер с собственной операционной системой. На нём можно размещать сайты, приложения, базы данных и другие сервисы.</p></details>
+        <details><summary>Чем VPS отличается от обычного хостинга?</summary><p>В отличие от обычного хостинга, VPS позволяет самостоятельно настраивать серверное окружение, устанавливать приложения и управлять системными ресурсами.</p></details>
+        <details><summary>Как выбрать конфигурацию сервера?</summary><p>Ориентируйтесь на требования вашего приложения к процессору, оперативной памяти и диску. Для небольшого проекта можно начать с базовой конфигурации и увеличивать ресурсы по мере роста нагрузки.</p></details>
+        <details><summary>Как подключиться к виртуальному серверу?</summary><p>К серверу на Linux обычно подключаются по SSH, а к Windows — через удалённый рабочий стол, если он настроен. Для подключения понадобятся IP-адрес сервера и данные для авторизации.</p></details>
+        <details><summary>Можно ли разместить несколько сайтов на одном VPS?</summary><p>Да. Один VPS может обслуживать несколько доменов и приложений, если его ресурсов достаточно. Для этого обычно используют веб-сервер, например Nginx.</p></details>
+        <details><summary>Как обеспечить безопасность сервера?</summary><p>Регулярно устанавливайте обновления, используйте SSH-ключи, ограничивайте доступ к сетевым портам и создавайте резервные копии важных данных.</p></details>
       </div>
     </section>
   </main>
@@ -157,7 +192,7 @@
   <path d="M32 6 59 56H45.5L32 29.5 18.5 56H5L32 6Z" fill="#1B2432"/>
   <path d="M32 36.5 41.5 54H22.5L32 36.5Z" fill="#315BF4"/>
 </svg><span>Argent<small> VPS</small></span></a>
-      <p class="footer-note">Информационная страница Argent VPS во время технических работ.</p>
+      <p class="footer-note">© Argent VPS</p>
     </div>
   </footer>
 </body>
